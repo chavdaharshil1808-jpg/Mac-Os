@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>macOS Big Sur Simulation</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🖥️</text></svg>">
+</head>
+
+<body>
+    <!-- Boot Screen -->
+    <div id="boot-screen" class="screen">
+        <div class="apple-logo">
+            <div class="logo-icon"></div>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lock Screen -->
+    <div id="lock-screen" class="screen hidden">
+        <div class="lock-background"></div>
+        <div class="lock-content">
+            <div class="lock-time">00:00</div>
+            <div class="lock-date">Monday, January 1</div>
+            <div class="login-prompt">
+                <div class="user-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="user-name">macOS User</div>
+                <div class="password-input-container">
+                    <input type="password" id="password-input" placeholder="Enter Password" autocomplete="off">
+                    <button id="login-btn" class="login-btn">
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+                <div class="login-hint">Press Enter or click the arrow to login</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Desktop -->
+    <div id="desktop" class="screen hidden">
+        <!-- Wallpaper -->
+        <div class="wallpaper"></div>
+
+        <!-- Desktop Icons -->
+        <div class="desktop-icons">
+            <div class="desktop-icon" data-app="finder">
+                <div class="icon-image">
+                    <i class="fas fa-folder"></i>
+                </div>
+                <div class="icon-name">Finder</div>
+            </div>
+            <div class="desktop-icon" data-app="safari">
+                <div class="icon-image">
+                    <i class="fas fa-compass"></i>
+                </div>
+                <div class="icon-name">Safari</div>
+            </div>
+            <div class="desktop-icon" data-app="notes">
+                <div class="icon-image">
+                    <i class="fas fa-sticky-note"></i>
+                </div>
+                <div class="icon-name">Notes</div>
+            </div>
+            <div class="desktop-icon" data-app="terminal">
+                <div class="icon-image">
+                    <i class="fas fa-terminal"></i>
+                </div>
+                <div class="icon-name">Terminal</div>
+            </div>
+            <div class="desktop-icon" data-app="calculator">
+                <div class="icon-image">
+                    <i class="fas fa-calculator"></i>
+                </div>
+                <div class="icon-name">Calculator</div>
+            </div>
+            <div class="desktop-icon" data-app="photos">
+                <div class="icon-image">
+                    <i class="fas fa-images"></i>
+                </div>
+                <div class="icon-name">Photos</div>
+            </div>
+            <div class="desktop-icon" data-app="music">
+                <div class="icon-image">
+                    <i class="fas fa-music"></i>
+                </div>
+                <div class="icon-name">Music</div>
+            </div>
+            <div class="desktop-icon" data-app="trash">
+                <div class="icon-image">
+                    <i class="fas fa-trash"></i>
+                </div>
+                <div class="icon-name">Trash</div>
+            </div>
+        </div>
+
+        <!-- Selection Box -->
+        <div id="selection-box" class="selection-box"></div>
+
+        <!-- Context Menu -->
+        <div id="context-menu" class="context-menu hidden">
+            <div class="menu-item">New Folder</div>
+            <div class="menu-item">Get Info</div>
+            <div class="menu-divider"></div>
+            <div class="menu-item">Change Desktop Background</div>
+            <div class="menu-item">Use Stacks</div>
+            <div class="menu-divider"></div>
+            <div class="menu-item">Show View Options</div>
+        </div>
+
+        <!-- Top Menu Bar -->
+        <div id="menu-bar" class="menu-bar">
+            <div class="menu-left">
+                <div class="menu-item apple-menu" id="apple-menu">
+                    
+                    <div class="dropdown-menu" id="apple-dropdown">
+                        <div class="dropdown-item">About This Mac</div>
+                        <div class="dropdown-divider"></div>
+                        <div class="dropdown-item">System Preferences...</div>
+                        <div class="dropdown-item">App Store...</div>
+                        <div class="dropdown-divider"></div>
+                        <div class="dropdown-item">Recent Items</div>
+                        <div class="dropdown-divider"></div>
+                        <div class="dropdown-item">Force Quit...</div>
+                        <div class="dropdown-divider"></div>
+                        <div class="dropdown-item">Sleep</div>
+                        <div class="dropdown-item">Restart...</div>
+                        <div class="dropdown-item">Shut Down...</div>
+                        <div class="dropdown-divider"></div>
+                        <div class="dropdown-item">Lock Screen</div>
+                        <div class="dropdown-item">Log Out macOS User...</div>
+                    </div>
+                </div>
+                <div class="menu-item" id="finder-menu">Finder</div>
+                <div class="menu-item">File</div>
+                <div class="menu-item">Edit</div>
+                <div class="menu-item">View</div>
+                <div class="menu-item">Go</div>
+                <div class="menu-item">Window</div>
+                <div class="menu-item">Help</div>
+            </div>
+            <div class="menu-right">
+                <div class="menu-icon" id="control-center-btn">
+                    <i class="fas fa-sliders-h"></i>
+                </div>
+                <div class="menu-icon" id="wifi-status">
+                    <i class="fas fa-wifi"></i>
+                </div>
+                <div class="menu-icon" id="battery-status">
+                    <i class="fas fa-battery-full"></i>
+                </div>
+                <div class="menu-time" id="menu-time">00:00</div>
+                <div class="menu-icon" id="spotlight-btn">
+                    <i class="fas fa-search"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Control Center -->
+        <div id="control-center" class="control-center hidden">
+            <div class="control-header">
+                <div class="control-title">Control Center</div>
+                <div class="control-close">
+                    <i class="fas fa-times"></i>
+                </div>
+            </div>
+            <div class="control-grid">
+                <div class="control-tile wifi">
+                    <i class="fas fa-wifi"></i>
+                    <div class="control-label">Wi-Fi</div>
+                </div>
+                <div class="control-tile bluetooth">
+                    <i class="fas fa-bluetooth"></i>
+                    <div class="control-label">Bluetooth</div>
+                </div>
+                <div class="control-tile airdrop">
+                    <i class="fas fa-share-alt"></i>
+                    <div class="control-label">AirDrop</div>
+                </div>
+                <div class="control-tile focus">
+                    <i class="fas fa-moon"></i>
+                    <div class="control-label">Focus</div>
+                </div>
+                <div class="control-tile display">
+                    <i class="fas fa-desktop"></i>
+                    <div class="control-label">Display</div>
+                </div>
+                <div class="control-tile sound">
+                    <i class="fas fa-volume-up"></i>
+                    <div class="control-label">Sound</div>
+                </div>
+                <div class="control-tile dark-mode">
+                    <i class="fas fa-adjust"></i>
+                    <div class="control-label">Dark Mode</div>
+                </div>
+            </div>
+            <div class="slider-container">
+                <div class="slider-label">Brightness</div>
+                <input type="range" min="0" max="100" value="80" class="slider">
+            </div>
+            <div class="slider-container">
+                <div class="slider-label">Volume</div>
+                <input type="range" min="0" max="100" value="60" class="slider">
+            </div>
+        </div>
+
+        <!-- Spotlight Search -->
+        <div id="spotlight" class="spotlight hidden">
+            <div class="spotlight-search">
+                <i class="fas fa-search"></i>
+                <input type="text" id="spotlight-input" placeholder="Spotlight Search">
+                <div class="spotlight-close">
+                    <i class="fas fa-times"></i>
+                </div>
+            </div>
+            <div class="spotlight-results">
+                <div class="result-category">Applications</div>
+                <div class="spotlight-result" data-app="finder">
+                    <i class="fas fa-folder"></i>
+                    <div class="result-text">
+                        <div class="result-title">Finder</div>
+                        <div class="result-subtitle">File Management</div>
+                    </div>
+                </div>
+                <div class="spotlight-result" data-app="safari">
+                    <i class="fas fa-compass"></i>
+                    <div class="result-text">
+                        <div class="result-title">Safari</div>
+                        <div class="result-subtitle">Web Browser</div>
+                    </div>
+                </div>
+                <div class="spotlight-result" data-app="notes">
+                    <i class="fas fa-sticky-note"></i>
+                    <div class="result-text">
+                        <div class="result-title">Notes</div>
+                        <div class="result-subtitle">Note Taking App</div>
+                    </div>
+                </div>
+                <div class="spotlight-result" data-app="terminal">
+                    <i class="fas fa-terminal"></i>
+                    <div class="result-text">
+                        <div class="result-title">Terminal</div>
+                        <div class="result-subtitle">Command Line Interface</div>
+                    </div>
+                </div>
+                <div class="spotlight-result" data-app="calculator">
+                    <i class="fas fa-calculator"></i>
+                    <div class="result-text">
+                        <div class="result-title">Calculator</div>
+                        <div class="result-subtitle">Basic Calculator</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dock -->
+        <div id="dock" class="dock">
+            <div class="dock-items">
+                <div class="dock-item" data-app="finder">
+                    <div class="dock-icon">
+                        <i class="fas fa-folder"></i>
+                    </div>
+                    <div class="app-indicator"></div>
+                </div>
+                <div class="dock-item" data-app="safari">
+                    <div class="dock-icon">
+                        <i class="fas fa-compass"></i>
+                    </div>
+                    <div class="app-indicator"></div>
+                </div>
+                <div class="dock-item" data-app="notes">
+                    <div class="dock-icon">
+                        <i class="fas fa-sticky-note"></i>
+                    </div>
+                    <div class="app-indicator"></div>
+                </div>
+                <div class="dock-item" data-app="terminal">
+                    <div class="dock-icon">
+                        <i class="fas fa-terminal"></i>
+                    </div>
+                    <div class="app-indicator"></div>
+                </div>
+                <div class="dock-item" data-app="calculator">
+                    <div class="dock-icon">
+                        <i class="fas fa-calculator"></i>
+                    </div>
+                    <div class="app-indicator"></div>
+                </div>
+                <div class="dock-item separator"></div>
+                <div class="dock-item" data-app="photos">
+                    <div class="dock-icon">
+                        <i class="fas fa-images"></i>
+                    </div>
+                    <div class="app-indicator"></div>
+                </div>
+                <div class="dock-item" data-app="music">
+                    <div class="dock-icon">
+                        <i class="fas fa-music"></i>
+                    </div>
+                    <div class="app-indicator"></div>
+                </div>
+                <div class="dock-item" data-app="settings">
+                    <div class="dock-icon">
+                        <i class="fas fa-cog"></i>
+                    </div>
+                    <div class="app-indicator"></div>
+                </div>
+                <div class="dock-item" data-app="trash">
+                    <div class="dock-icon">
+                        <i class="fas fa-trash"></i>
+                    </div>
+                    <div class="app-indicator"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- App Windows Container -->
+        <div id="windows-container"></div>
+
+        <!-- App Switcher -->
+        <div id="app-switcher" class="app-switcher hidden">
+            <div class="app-switcher-items"></div>
+        </div>
+    </div>
+
+    <!-- App Windows Templates -->
+    <template id="window-template">
+        <div class="window" data-app="">
+            <div class="window-header">
+                <div class="window-controls">
+                    <div class="window-control close"></div>
+                    <div class="window-control minimize"></div>
+                    <div class="window-control maximize"></div>
+                </div>
+                <div class="window-title">Untitled</div>
+            </div>
+            <div class="window-content"></div>
+            <div class="window-resize-handle"></div>
+        </div>
+    </template>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
