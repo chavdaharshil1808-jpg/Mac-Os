@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>macOS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Boot Screen -->
+    <div id="boot-screen" class="boot-screen">
+        <div class="boot-logo">
+            <svg viewBox="0 0 100 100" class="apple-logo">
+                <path d="M50 20 C45 20, 40 22, 38 25 C35 22, 30 20, 25 20 C20 20, 15 23, 15 28 C15 30, 16 32, 18 34 C16 36, 15 39, 15 42 C15 47, 18 51, 22 54 C20 56, 18 59, 18 62 C18 67, 22 71, 27 74 C30 76, 33 77, 37 77 C40 77, 43 76, 45 75 C47 76, 50 77, 53 77 C57 77, 60 76, 63 74 C68 71, 72 67, 72 62 C72 59, 70 56, 68 54 C72 51, 75 47, 75 42 C75 39, 74 36, 72 34 C74 32, 75 30, 75 28 C75 23, 70 20, 65 20 C60 20, 55 22, 52 25 C50 22, 47 20, 42 20 Z" fill="currentColor"/>
+            </svg>
+        </div>
+        <div class="boot-progress">
+            <div class="boot-progress-bar"></div>
+        </div>
+    </div>
+
+    <!-- Lock Screen -->
+    <div id="lock-screen" class="lock-screen hidden">
+        <div class="lock-time">
+            <div class="lock-time-hour" id="lock-hour">00</div>
+            <div class="lock-time-minute" id="lock-minute">00</div>
+        </div>
+        <div class="lock-date" id="lock-date">Monday, January 1</div>
+        <div class="lock-password-container">
+            <input type="password" id="lock-password" class="lock-password" placeholder="Enter password" autocomplete="off">
+            <div class="lock-error hidden" id="lock-error">Incorrect password</div>
+        </div>
+    </div>
+
+    <!-- Google Login Modal -->
+    <div id="google-login-modal" class="google-login-modal hidden">
+        <div class="google-login-content">
+            <div class="google-logo">G</div>
+            <h2>Sign in</h2>
+            <p>Use your Google Account</p>
+            <div class="google-input-group">
+                <input type="email" id="google-email" class="google-input" placeholder=" " autocomplete="off">
+                <label for="google-email" class="google-label">Email or phone</label>
+            </div>
+            <div class="google-input-group">
+                <input type="password" id="google-password" class="google-input" placeholder=" " autocomplete="off">
+                <label for="google-password" class="google-label">Password</label>
+            </div>
+            <button class="google-button-primary" id="google-signin-btn">Next</button>
+            <div class="google-error hidden" id="google-error"></div>
+        </div>
+    </div>
+
+    <!-- Desktop -->
+    <div id="desktop" class="desktop hidden">
+        <!-- Menu Bar -->
+        <div class="menu-bar">
+            <div class="menu-bar-left">
+                <div class="apple-menu">
+                    <svg viewBox="0 0 20 20" class="apple-icon">
+                        <path d="M10 5 C9 5, 8 5.5, 7.5 6.5 C7 5.5, 6 5, 5 5 C4 5, 3 5.5, 3 6.5 C3 7, 3.2 7.5, 3.5 8 C3.8 8.5, 4 9, 4 10 C4 11, 4.5 12, 5.5 13 C6.5 14, 7.5 14.5, 9 14.5 C10 14.5, 11 14, 12 13 C13 12, 14 11, 14 10 C14 9, 13.8 8.5, 13.5 8 C13.2 7.5, 13 7, 13 6.5 C13 5.5, 12 5, 11 5 C10 5, 9 5.5, 8.5 6.5 C8 5.5, 9 5, 10 5 Z" fill="currentColor"/>
+                    </svg>
+                </div>
+                <div class="menu-item">Finder</div>
+                <div class="menu-item">File</div>
+                <div class="menu-item">Edit</div>
+                <div class="menu-item">View</div>
+                <div class="menu-item">Go</div>
+                <div class="menu-item">Window</div>
+                <div class="menu-item">Help</div>
+            </div>
+            <div class="menu-bar-right">
+                <div class="menu-icon" id="spotlight-icon" title="Spotlight">🔍</div>
+                <div class="menu-icon" id="wifi-icon" title="Wi-Fi">📶</div>
+                <div class="menu-icon" id="battery-icon" title="Battery">🔋</div>
+                <div class="menu-icon" id="control-center-icon" title="Control Center">⚙️</div>
+                <div class="menu-time" id="menu-time">00:00</div>
+            </div>
+        </div>
+
+        <!-- Desktop Icons -->
+        <div class="desktop-icons">
+            <div class="desktop-icon" data-app="finder">
+                <div class="desktop-icon-image">📁</div>
+                <div class="desktop-icon-label">Finder</div>
+            </div>
+            <div class="desktop-icon" data-app="safari">
+                <div class="desktop-icon-image">🌐</div>
+                <div class="desktop-icon-label">Safari</div>
+            </div>
+            <div class="desktop-icon" data-app="notes">
+                <div class="desktop-icon-image">📝</div>
+                <div class="desktop-icon-label">Notes</div>
+            </div>
+            <div class="desktop-icon" data-app="calculator">
+                <div class="desktop-icon-image">🔢</div>
+                <div class="desktop-icon-label">Calculator</div>
+            </div>
+            <div class="desktop-icon" data-app="settings">
+                <div class="desktop-icon-image">⚙️</div>
+                <div class="desktop-icon-label">Settings</div>
+            </div>
+            <div class="desktop-icon" data-app="terminal">
+                <div class="desktop-icon-image">💻</div>
+                <div class="desktop-icon-label">Terminal</div>
+            </div>
+            <div class="desktop-icon" data-app="appstore">
+                <div class="desktop-icon-image">🛒</div>
+                <div class="desktop-icon-label">App Store</div>
+            </div>
+        </div>
+
+        <!-- Context Menu -->
+        <div id="context-menu" class="context-menu hidden"></div>
+
+        <!-- Windows Container -->
+        <div id="windows-container" class="windows-container"></div>
+
+        <!-- Dock -->
+        <div class="dock">
+            <div class="dock-item active" data-app="finder" title="Finder">
+                <div class="dock-item-icon">📁</div>
+                <div class="dock-item-indicator"></div>
+            </div>
+            <div class="dock-item" data-app="safari" title="Safari">
+                <div class="dock-item-icon">🌐</div>
+                <div class="dock-item-indicator"></div>
+            </div>
+            <div class="dock-item" data-app="notes" title="Notes">
+                <div class="dock-item-icon">📝</div>
+                <div class="dock-item-indicator"></div>
+            </div>
+            <div class="dock-item" data-app="calculator" title="Calculator">
+                <div class="dock-item-icon">🔢</div>
+                <div class="dock-item-indicator"></div>
+            </div>
+            <div class="dock-divider"></div>
+            <div class="dock-item" data-app="settings" title="Settings">
+                <div class="dock-item-icon">⚙️</div>
+                <div class="dock-item-indicator"></div>
+            </div>
+            <div class="dock-item" data-app="terminal" title="Terminal">
+                <div class="dock-item-icon">💻</div>
+                <div class="dock-item-indicator"></div>
+            </div>
+            <div class="dock-item" data-app="appstore" title="App Store">
+                <div class="dock-item-icon">🛒</div>
+                <div class="dock-item-indicator"></div>
+            </div>
+            <div class="dock-item" data-app="trash" title="Trash">
+                <div class="dock-item-icon">🗑️</div>
+                <div class="dock-item-indicator"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Spotlight Search -->
+    <div id="spotlight" class="spotlight hidden">
+        <div class="spotlight-content">
+            <input type="text" id="spotlight-input" class="spotlight-input" placeholder="Search">
+            <div class="spotlight-results" id="spotlight-results"></div>
+        </div>
+    </div>
+
+    <!-- Control Center -->
+    <div id="control-center" class="control-center hidden">
+        <div class="control-center-content">
+            <div class="control-row">
+                <div class="control-tile">
+                    <div class="control-icon">📶</div>
+                    <div class="control-label">Wi-Fi</div>
+                </div>
+                <div class="control-tile">
+                    <div class="control-icon">🔋</div>
+                    <div class="control-label">Battery</div>
+                </div>
+            </div>
+            <div class="control-row">
+                <div class="control-toggle" id="dark-mode-toggle">
+                    <div class="control-icon">🌙</div>
+                    <div class="control-label">Dark Mode</div>
+                    <div class="toggle-switch"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
